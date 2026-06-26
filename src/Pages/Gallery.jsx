@@ -4,21 +4,23 @@ import { galleryData } from "../data";
 function Gallery() {
   const { id } = useParams();
 
-  const images = galleryData.find((item) => item.id === Number(id));
+  const image = galleryData.find((item) => item.id === id);
+
+  if (!image) {
+    return <h2>Image Not Found</h2>;
+  }
 
   return (
-    <div className="details">
-      <img src={galleryData.imageUrl} alt={galleryData.category} />
-      <h1>{galleryData.title}</h1>
+    <div>
+      <img src={image.imageUrl} alt={image.title} width="300" />
 
-      <h3>About Images:</h3>
-      <p>
-        {images.map((item, index) => (
-          <li key={index}>{item.category}</li>
+      <h1>{image.title}</h1>
 
-        ))}
-      </p>
+      <h3>Category</h3>
+      <p>{image.category}</p>
 
+      <h3>Description</h3>
+      <p>{image.description}</p>
     </div>
   );
 }
